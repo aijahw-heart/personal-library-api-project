@@ -89,9 +89,9 @@ def upload_cover(book_id: int, file: UploadFile = File(...),
     s3 = boto3.client('s3')
     filename = f"{uuid.uuid4()}_{file.filename}"
 
-    s3.upload_fileobj(file.file, 'library-db-backup', filename)
+    s3.upload_fileobj(file.file, 'library-db-backup-874726179033-us-east-2-an', filename)
 
-    db_book.cover_url = f"https://library-db-backup.s3.amazonaws.com/{filename}"
+    db_book.cover_url = f"https://library-db-backup-874726179033-us-east-2-an.s3.us-east-2.amazonaws.com/{filename}"
     db.commit()
 
     return {"cover_url": db_book.cover_url}
